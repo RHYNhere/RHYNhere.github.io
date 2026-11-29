@@ -73,7 +73,6 @@
   <div class="container tabs" id="tabs">
     <a href="#profile" data-tab="profile">Profile</a>
     <a href="#games" data-tab="games">Games</a>
-    <a href="#software" data-tab="software">Software &amp; Systems</a>
   </div>
 </nav>
 
@@ -89,8 +88,7 @@
         <p>
           I studied games engineering and then spent over three years building
           production software at startups, moving from AI-focused fullstack work
-          into data engineering. Alongside that I have kept working on games,
-          and I am currently developing one for commercial release.
+          into data engineering. Alongside that I have kept working on games.
         </p>
       </article>
 
@@ -100,7 +98,7 @@
           <li class="current">
             <span class="role">Co-founder, Game Developer</span>
             <span class="where">Manifest Games GbR · since 09/2025</span>
-            <span class="what">Development of the first release "Appointed" as a solo developer, with some task-based aid and feedback from the other co-founders.</span>
+            <span class="what">Game design and prototyping for the studio's first projects.</span>
           </li>
           <li>
             <span class="role">Data Engineer</span>
@@ -140,36 +138,6 @@
 <!-- ===================== GAMES ===================== -->
 <section id="games" class="tab-panel" hidden>
   <div class="card-grid">
-
-    <article class="card featured">
-      <!-- muted is required for autoplay; playsinline stops iOS from opening
-           the video full screen. Without autoplay the poster frame shows. -->
-      <figure class="media media-video">
-        <video src="images/appointed-flag-loop.mp4" poster="images/appointed-flag-poster.jpg"
-               autoplay muted loop playsinline preload="metadata"
-               aria-label="The flag of Paládia waving on a CRT screen"></video>
-      </figure>
-      <div class="card-body">
-        <p class="kicker">Current project <span class="badge">in development</span></p>
-        <h2>Appointed</h2>
-        <ul class="tags">
-          <li>Godot</li><li>GDScript</li><li class="skill">Game design</li><li class="skill">Combat design</li><li class="skill">Level design</li><li class="skill">Narrative design</li>
-        </ul>
-        <p>
-          A first-person game set in Paládia, a technocratic meritocracy.
-          The player works mundane jobs that the state broadcasts as critical
-          service: mining, farming, cleaning, paperwork. The working equipment is both
-          tool and weapon.
-        </p>
-        <p>
-          The story follows a four-part Kishōtenketsu structure with a strong satirical undertone.
-          Tension builds by accumulation, and a late
-          turn reframes everything before it. A questionnaire after each level
-          records the player's answers and decides which ending they reach.
-        </p>
-        <p class="meta">Commercial release planned on Steam via Manifest Games GbR.</p>
-      </div>
-    </article>
 
     <article class="card">
       <div class="gallery">
@@ -357,58 +325,6 @@
   </div>
 </section>
 
-<!-- ===================== SOFTWARE ===================== -->
-<section id="software" class="tab-panel" hidden>
-  <div class="card-grid">
-
-    <article class="card">
-      <figure class="media"><img src="images/grafana.png" alt="Grafana dashboard of the home server: uptime, load, disk and memory gauges, plus network, CPU and memory usage per container for Nextcloud, Collabora, Navidrome, Syncthing and the monitoring stack" loading="lazy"></figure>
-      <div class="card-body">
-        <p class="kicker">Homelab</p>
-        <h2>Home Infrastructure</h2>
-        <ul class="tags">
-          <li>Ubuntu Server</li><li>Docker Compose</li><li>Ansible</li><li>Tailscale</li><li class="skill">Infrastructure as code</li>
-        </ul>
-        <p>
-          A self-hosted server running Nextcloud with Collabora, Navidrome,
-          Syncthing, Pi-hole as the network's DNS and a Prometheus and Grafana
-          monitoring stack, with CrowdSec as the intrusion prevention layer.
-        </p>
-        <p>
-          Managed entirely as code: every compose file and service unit lives in
-          an Ansible repository on my workstation and is deployed from there, so
-          the server holds no configuration that is not reproducible. Every web
-          interface binds only to the Tailscale interface; the one port open to
-          the local network is Pi-hole's DNS, which the devices there need.
-        </p>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="gallery">
-        <figure class="media"><img src="images/manifest-site-1.png" alt="Home page of the Manifest Games website: a framed hero styled as a state questionnaire, headed You have been selected, next to the flag of Paládia on a CRT screen" loading="lazy"></figure>
-        <ul class="thumbs">
-          <li><a href="images/manifest-site-1.png" aria-current="true"><img src="images/manifest-site-1.png" alt="Home page of the Manifest Games website: a framed hero styled as a state questionnaire, headed You have been selected, next to the flag of Paládia on a CRT screen" loading="lazy"></a></li>
-          <li><a href="images/manifest-site-2.png"><img src="images/manifest-site-2.png" alt="The same home page on a phone, with the hero text stacked above the flag" loading="lazy"></a></li>
-        </ul>
-      </div>
-      <div class="card-body">
-        <p class="kicker">Web</p>
-        <h2>Manifest Games Studio Site</h2>
-        <ul class="tags">
-          <li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li class="skill">Frontend development</li>
-        </ul>
-        <p>
-          The studio website and home of Appointed. Bilingual English and German,
-          content authored in MDX so posts and game pages are written as content
-          rather than as components.
-        </p>
-      </div>
-    </article>
-
-  </div>
-</section>
-
 </main>
 
 <!-- Lightbox for enlarged screenshots. <dialog> brings the overlay, Esc to
@@ -455,20 +371,11 @@
     });
   });
 
-  // Deep links such as /#software open on that tab.
+  // Deep links such as /#games open on that tab.
   var start = location.hash.replace('#', '');
-  show(['profile', 'games', 'software'].indexOf(start) > -1 ? start : 'profile');
+  show(['profile', 'games'].indexOf(start) > -1 ? start : 'profile');
 
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Visitors who asked their system for less motion get the poster frame
-  // instead of a looping video.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('video[autoplay]').forEach(function (v) {
-      v.removeAttribute('autoplay');
-      v.pause();
-    });
-  }
 
   // Copy button next to Email. The address comes from the mailto link, so it
   // only has to be changed in one place.
@@ -490,18 +397,6 @@
       });
     });
   }
-
-  // A click (or Enter/Space) on the looping video pauses or resumes it, so
-  // nobody is stuck with motion they did not ask for.
-  document.querySelectorAll('.media-video video').forEach(function (v) {
-    v.tabIndex = 0;
-    v.title = 'Click to pause or play';
-    function toggle() { if (v.paused) { v.play(); } else { v.pause(); } }
-    v.addEventListener('click', toggle);
-    v.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-    });
-  });
 
   // Galleries: a thumbnail swaps the main image. Without JavaScript each
   // thumbnail is a plain link to the image file.
